@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #FDF8F0;
+  --foreground: #2E1810;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  text-rendering: optimizeLegibility;
+}
+
+.grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.045;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #FAF1E1;
+}
+::-webkit-scrollbar-thumb {
+  background: #D97757;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #C45A3D;
+}
+
+.font-display {
+  letter-spacing: -0.01em;
+}
+
+/* Marquee */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee {
+  animation: marquee 32s linear infinite;
+}
+.marquee-slow {
+  animation: marquee 60s linear infinite;
+}
+.marquee-reverse {
+  animation: marquee 42s linear infinite reverse;
+}
+
+/* Floating drift for ambient decor */
+@keyframes drift-y {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-12px) rotate(2deg); }
+}
+.drift {
+  animation: drift-y 8s ease-in-out infinite;
+}
+
+/* Reduced motion — neutralize all motion-driven transforms */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .marquee,
+  .marquee-slow,
+  .marquee-reverse,
+  .drift {
+    animation: none !important;
+  }
+}
+
+/* Selection */
+::selection {
+  background: #D97757;
+  color: #FDF8F0;
+}
